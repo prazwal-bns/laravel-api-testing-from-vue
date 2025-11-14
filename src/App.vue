@@ -15,7 +15,7 @@ import {onMounted, ref} from 'vue';
     .then(response => response.json())
     .then(result => {
         debugger;
-        prompts.value = results.data
+        prompts.value = result.data
     })
   })
 
