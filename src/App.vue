@@ -2,16 +2,22 @@
 import HelloWorld from './components/HelloWorld.vue'
 import {onMounted, ref} from 'vue';
 
-const prompts = ref([])
+  const prompts = ref([])
 
-onMounted(()=>{
-  fetch('http://127.0.0.1:8000/api/v1/prompt-generations')
-  .then(response => response.json())
-  .then(result => {
-      debugger;
-      prompts.value = results.data
+  onMounted(() => {
+    fetch('http://127.0.0.1:8000/api/v1/prompt-generations', {
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer 7|IG3DnXbIGDUptZDmTrI2LQ0479JZW0dAI1wrH5v9341d9dd9',
+      }
+    })
+    .then(response => response.json())
+    .then(result => {
+        debugger;
+        prompts.value = results.data
+    })
   })
-})
 
 </script>
 
