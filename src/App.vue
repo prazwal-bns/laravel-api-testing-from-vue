@@ -1,5 +1,18 @@
 <script setup>
 import HelloWorld from './components/HelloWorld.vue'
+import {onMounted, ref} from 'vue';
+
+const prompts = ref([])
+
+onMounted(()=>{
+  fetch('http://127.0.0.1:8000/api/v1/prompt-generations')
+  .then(response => response.json())
+  .then(result => {
+      debugger;
+      prompts.value = results.data
+  })
+})
+
 </script>
 
 <template>
